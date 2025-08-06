@@ -1,0 +1,245 @@
+/* Reset dan Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Section Tentang Sekolah */
+.tentang-sekolah {
+    padding: 80px 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.content {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 60px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Typography */
+.section-title {
+    font-size: 1.2rem;
+    color: #667eea;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.school-name {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.title-divider {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 2px;
+    margin: 0 auto 50px auto;
+    animation: expandWidth 1s ease-out 0.5s both;
+}
+
+/* Image Container */
+.image-container {
+    text-align: center;
+    margin: 40px 0;
+    position: relative;
+}
+
+.image-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+}
+
+.image-container img:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* Description */
+.description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    text-align: justify;
+    margin-top: 30px;
+    position: relative;
+    padding: 30px;
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: 15px;
+    border-left: 5px solid #667eea;
+}
+
+.description::before {
+    content: '"';
+    font-size: 4rem;
+    color: #667eea;
+    opacity: 0.3;
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-family: serif;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes expandWidth {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100px;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .content {
+        padding: 40px 30px;
+        margin: 20px;
+    }
+    
+    .school-name {
+        font-size: 2.2rem;
+    }
+    
+    .section-title {
+        font-size: 1rem;
+    }
+    
+    .description {
+        font-size: 1rem;
+        padding: 20px;
+        text-align: left;
+    }
+    
+    .tentang-sekolah {
+        padding: 40px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .content {
+        padding: 30px 20px;
+        border-radius: 15px;
+    }
+    
+    .school-name {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+    
+    .section-title {
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+    
+    .description {
+        font-size: 0.95rem;
+        padding: 15px;
+    }
+    
+    .title-divider {
+        width: 80px;
+        margin-bottom: 30px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .content {
+        background: white;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    .school-name {
+        color: #333 !important;
+        -webkit-text-fill-color: #333 !important;
+    }
+    
+    .image-container img {
+        max-width: 300px;
+        box-shadow: none;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .content {
+        background: white;
+        border: 2px solid #000;
+    }
+    
+    .school-name {
+        color: #000 !important;
+        -webkit-text-fill-color: #000 !important;
+    }
+    
+    .section-title {
+        color: #000;
+    }
+}
